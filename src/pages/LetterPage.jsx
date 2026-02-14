@@ -23,14 +23,14 @@ export default function LetterPage() {
   }, [open]);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-pink-300 via-pink-400 to-pink-500 px-4 py-12">
+    <div className="w-full min-h-screen px-4 py-12 bg-gradient-to-b from-pink-300 via-pink-400 to-pink-500">
       {/* ENVELOPE SECTION */}
       <div className="flex flex-col items-center justify-center min-h-screen">
         <div className="relative w-full max-w-lg mb-8">
           {/* ENVELOPE CONTAINER */}
           <div className="relative w-full aspect-[3/2]">
             {/* BACK OF ENVELOPE */}
-            <div className="absolute inset-0 bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg shadow-2xl" />
+            <div className="absolute inset-0 rounded-lg shadow-2xl bg-gradient-to-br from-pink-400 to-pink-600" />
 
             {/* ENVELOPE FLAP */}
             <div
@@ -42,7 +42,7 @@ export default function LetterPage() {
               }}
             >
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-white font-script text-2xl">💌</span>
+                <span className="text-2xl text-white font-script">💌</span>
               </div>
             </div>
 
@@ -54,10 +54,10 @@ export default function LetterPage() {
               onClick={() => open && setShowModal(true)}
             >
               <div className="p-6 text-center">
-                <h2 className="text-pink-600 text-xl font-bold">
+                <h2 className="text-xl font-bold text-pink-600">
                   Untuk Sayangggku Cici 💖
                 </h2>
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="mt-2 text-sm text-gray-500">
                   {open ? "Klik untuk membaca →" : ""}
                 </p>
               </div>
@@ -74,10 +74,10 @@ export default function LetterPage() {
             open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <h3 className="text-xl font-semibold mb-2 animate-bounce">
+          <h3 className="mb-2 text-xl font-semibold animate-bounce">
             Scroll ke bawah ya sayangg 💕
           </h3>
-          <p className="opacity-90 text-sm">
+          <p className="text-sm opacity-90">
             Aku harap surat ini bisa bikin kamu senyum hari ini
           </p>
           <div className="mt-4 animate-bounce">
@@ -101,7 +101,7 @@ export default function LetterPage() {
       {/* MODAL SURAT */}
       {showModal && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm"
           onClick={() => setShowModal(false)}
         >
           <div
@@ -111,10 +111,10 @@ export default function LetterPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* CLOSE BUTTON */}
-            <div className="sticky top-0 bg-gradient-to-b from-pink-100 to-transparent p-4 flex justify-end z-10">
+            <div className="sticky top-0 z-10 flex justify-end p-4 bg-gradient-to-b from-pink-100 to-transparent">
               <button
                 onClick={() => setShowModal(false)}
-                className="bg-pink-500 hover:bg-pink-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110"
+                className="flex items-center justify-center w-10 h-10 text-white transition-all duration-300 bg-pink-500 rounded-full shadow-lg hover:bg-pink-600 hover:scale-110"
               >
                 ✕
               </button>
@@ -122,14 +122,14 @@ export default function LetterPage() {
 
             {/* LETTER CONTENT */}
             <div className="px-8 pb-8 -mt-4">
-              <div className="text-center mb-8">
-                <h2 className="text-pink-600 text-3xl font-bold mb-3">
+              <div className="mb-8 text-center">
+                <h2 className="mb-3 text-3xl font-bold text-pink-600">
                   Untuk Sayanggku Cantikkkuu 💖
                 </h2>
-                <div className="w-20 h-1 bg-pink-400 mx-auto rounded-full"></div>
+                <div className="w-20 h-1 mx-auto bg-pink-400 rounded-full"></div>
               </div>
 
-              <div className="space-y-6 text-gray-700 leading-relaxed text-lg">
+              <div className="space-y-6 text-lg leading-relaxed text-gray-700">
                 <p>
                   Hai sayanggg... Maaf ya hari ini aku belum bisa kasih apa-apa
                   yang spesial. Tapi satu hal yang selalu aku punya adalah rasa
@@ -148,11 +148,11 @@ export default function LetterPage() {
                 </p>
               </div>
 
-              <div className="mt-8 text-right border-t border-pink-200 pt-6">
-                <p className="text-pink-500 font-semibold italic text-lg">
+              <div className="pt-6 mt-8 text-right border-t border-pink-200">
+                <p className="text-lg italic font-semibold text-pink-500">
                   Dengan cinta,
                 </p>
-                <p className="text-pink-600 font-bold text-2xl mt-2">
+                <p className="mt-2 text-2xl font-bold text-pink-600">
                   Sayangmu ❤️
                 </p>
               </div>
@@ -179,8 +179,8 @@ export default function LetterPage() {
       )}
 
       {/* PHOTO GALLERY SECTION */}
-      <div className="max-w-4xl mx-auto py-16 space-y-12">
-        <h2 className="text-3xl font-bold text-white text-center mb-12">
+      <div className="max-w-4xl py-16 mx-auto space-y-12">
+        <h2 className="mb-12 text-3xl font-bold text-center text-white">
           poto pap sama poto kita 📸
         </h2>
 
@@ -188,20 +188,20 @@ export default function LetterPage() {
         <div className="grid grid-cols-2 gap-6 md:gap-8">
           {/* Photo 1 */}
           <div
-            className="group cursor-pointer"
+            className="cursor-pointer group"
             style={{
               animation: "float 3s ease-in-out infinite",
             }}
           >
-            <div className="bg-white p-4 shadow-2xl transform -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500">
-              <div className="w-full aspect-square bg-gradient-to-br from-pink-200 to-purple-200 mb-3 flex items-center justify-center text-gray-400 overflow-hidden">
+            <div className="p-4 transition-all duration-500 transform bg-white shadow-2xl -rotate-2 hover:rotate-0 hover:scale-105">
+              <div className="flex items-center justify-center w-full mb-3 overflow-hidden text-gray-400 aspect-square bg-gradient-to-br from-pink-200 to-purple-200">
                 <img
                   src={foto1}
                   alt="Moment pertama kita"
-                  className="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover w-full h-full transition-transform duration-500 rounded-sm group-hover:scale-110"
                 />
               </div>
-              <p className="text-center text-gray-700 text-lg">
+              <p className="text-lg text-center text-gray-700">
                 Moment pertama kita ✨
               </p>
             </div>
@@ -209,20 +209,20 @@ export default function LetterPage() {
 
           {/* Photo 2 */}
           <div
-            className="group cursor-pointer"
+            className="cursor-pointer group"
             style={{
               animation: "float 3s ease-in-out infinite 0.5s",
             }}
           >
-            <div className="bg-white p-4 shadow-2xl transform rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
-              <div className="w-full aspect-square bg-gradient-to-br from-blue-200 to-pink-200 mb-3 flex items-center justify-center text-gray-400 overflow-hidden">
+            <div className="p-4 transition-all duration-500 transform bg-white shadow-2xl rotate-3 hover:rotate-0 hover:scale-105">
+              <div className="flex items-center justify-center w-full mb-3 overflow-hidden text-gray-400 aspect-square bg-gradient-to-br from-blue-200 to-pink-200">
                 <img
                   src={foto2}
                   alt="Moment pertama kita"
-                  className="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover w-full h-full transition-transform duration-500 rounded-sm group-hover:scale-110"
                 />
               </div>
-              <p className="text-center text-gray-700 text-lg">
+              <p className="text-lg text-center text-gray-700">
                 Kebersamaan kita 💕
               </p>
             </div>
@@ -230,20 +230,20 @@ export default function LetterPage() {
 
           {/* Photo 3 */}
           <div
-            className="group cursor-pointer"
+            className="cursor-pointer group"
             style={{
               animation: "float 3s ease-in-out infinite 1s",
             }}
           >
-            <div className="bg-white p-4 shadow-2xl transform -rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-500">
-              <div className="w-full aspect-square bg-gradient-to-br from-yellow-200 to-pink-200 mb-3 flex items-center justify-center text-gray-400 overflow-hidden">
+            <div className="p-4 transition-all duration-500 transform bg-white shadow-2xl -rotate-1 hover:rotate-0 hover:scale-105">
+              <div className="flex items-center justify-center w-full mb-3 overflow-hidden text-gray-400 aspect-square bg-gradient-to-br from-yellow-200 to-pink-200">
                 <img
                   src={foto3}
                   alt="Moment pertama kita"
-                  className="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover w-full h-full transition-transform duration-500 rounded-sm group-hover:scale-110"
                 />
               </div>
-              <p className="text-center text-gray-700 text-lg">
+              <p className="text-lg text-center text-gray-700">
                 Pap si cantikkkkkk 😊
               </p>
             </div>
@@ -251,20 +251,20 @@ export default function LetterPage() {
 
           {/* Photo 4 */}
           <div
-            className="group cursor-pointer"
+            className="cursor-pointer group"
             style={{
               animation: "float 3s ease-in-out infinite 1.5s",
             }}
           >
-            <div className="bg-white p-4 shadow-2xl transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500">
-              <div className="w-full aspect-square bg-gradient-to-br from-green-200 to-blue-200 mb-3 flex items-center justify-center text-gray-400 overflow-hidden">
+            <div className="p-4 transition-all duration-500 transform bg-white shadow-2xl rotate-2 hover:rotate-0 hover:scale-105">
+              <div className="flex items-center justify-center w-full mb-3 overflow-hidden text-gray-400 aspect-square bg-gradient-to-br from-green-200 to-blue-200">
                 <img
                   src={foto4}
                   alt="Moment pertama kita"
-                  className="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-110"
+                  className="object-cover w-full h-full transition-transform duration-500 rounded-sm group-hover:scale-110"
                 />
               </div>
-              <p className="text-center text-gray-700 text-lg">
+              <p className="text-lg text-center text-gray-700">
                 Sayangggku Badas Mode❤️‍🔥❤️‍🔥
               </p>
             </div>
@@ -273,20 +273,20 @@ export default function LetterPage() {
 
         {/* Photo 5 */}
         <div
-          className="group cursor-pointer"
+          className="cursor-pointer group"
           style={{
             animation: "float 3s ease-in-out infinite 2s",
           }}
         >
-          <div className="bg-white p-4 shadow-2xl transform -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
-            <div className="w-full aspect-square mb-3 overflow-hidden">
+          <div className="p-4 transition-all duration-500 transform bg-white shadow-2xl -rotate-3 hover:rotate-0 hover:scale-105">
+            <div className="w-full mb-3 overflow-hidden aspect-square">
               <img
                 src={foto5}
                 alt="Moment indah kita"
-                className="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-110"
+                className="object-cover w-full h-full transition-transform duration-500 rounded-sm group-hover:scale-110"
               />
             </div>
-            <p className="text-center text-gray-700 text-lg">
+            <p className="text-lg text-center text-gray-700">
               melet pap pertama 😖
             </p>
             +
@@ -295,21 +295,21 @@ export default function LetterPage() {
 
         {/* Photo 6 */}
         <div
-          className="group cursor-pointer"
+          className="cursor-pointer group"
           style={{
             animation: "float 3s ease-in-out infinite 2.5s",
           }}
         >
-          <div className="bg-white p-4 shadow-2xl transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500">
-            <div className="w-full aspect-square mb-3 overflow-hidden">
+          <div className="p-4 transition-all duration-500 transform bg-white shadow-2xl rotate-2 hover:rotate-0 hover:scale-105">
+            <div className="w-full mb-3 overflow-hidden aspect-square">
               <img
                 src={foto6}
                 alt="Moment spesial kita"
-                className="w-full h-full object-cover rounded-sm transition-transform duration-500 group-hover:scale-110"
+                className="object-cover w-full h-full transition-transform duration-500 rounded-sm group-hover:scale-110"
               />
             </div>
-            <p className="text-center text-gray-700 text-lg">
-              Dia jadi harlet quin gess🤩💖
+            <p className="text-lg text-center text-gray-700">
+              Dia jadi harley quin gess🤩💖
             </p>
           </div>
         </div>
@@ -345,8 +345,8 @@ export default function LetterPage() {
         </div>
 
         {/* CLOSING MESSAGE */}
-        <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-8 text-center text-white shadow-xl">
-          <h3 className="text-2xl font-bold mb-4">
+        <div className="p-8 text-center text-white bg-white shadow-xl bg-opacity-20 backdrop-blur-sm rounded-2xl">
+          <h3 className="mb-4 text-2xl font-bold">
             Terima kasih sudah menjadi bagian dari hidupku 🌸
           </h3>
           <p className="text-lg opacity-90">
